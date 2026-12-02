@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c111b">
+  <meta name="description" content="A live browser walkthrough of CPaceOQUAKE+ registration and login using WebAssembly.">
+  <title>CPaceOQUAKE+ · Exchange walkthrough</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232445dc'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./message-structure.css">
+  <script type="module" src="./app.mjs?v=3"></script>
+</head>
+<body>
+  <header class="mast"><div class="shell mast-inner">
+    <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span>CPaceOQUAKE<span class="brand-plus">+</span></span>
+  </div></header>
+  <main class="shell">
+    <section class="workbench" id="walkthrough" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Who sees <em>your password?</em></h1>
+        <dl class="peer-roles">
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20l-2-3H4z"/></svg>
+              Your browser
+            </dt>
+            <dd>Uses your password to create the registration record.</dd>
+          </div>
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2"/></svg>
+              The server
+            </dt>
+            <dd>Receives the record. Your password stays in your browser.</dd>
+          </div>
+        </dl>
+        <p class="lead">When you sign in successfully, each side derives the same fresh session key.</p>
+        <form id="action-form" autocomplete="off">
+          <div id="credentials">
+          <label for="userId">Demo user ID</label>
+          <div class="input-wrap"><input id="userId" name="userId" type="text" value="alice" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+          <label for="password">Demo password</label>
+          <div class="input-wrap"><input id="password" type="password" autocomplete="off" placeholder="Enter a demo password" aria-describedby="hint" required><button id="show-password" class="icon-btn eye" type="button" aria-label="Show demo password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div>
+          <div id="hint">Use an invented password. Each peer runs in a separate worker in this tab.</div></div>
+          <div class="success" id="success" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <div>
+              <h2>Login verified</h2>
+              <p>The server verified <code>msg5</code>. Both peers derived matching session keys inside their workers.</p>
+            </div>
+          </div>
+          <div class="actions"><button id="primary" class="primary" type="submit"><span id="action-text">Register</span><span aria-hidden="true">→</span></button><button type="button" id="reset" class="text-btn" hidden>Reset demo</button></div>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <section class="stage" aria-label="3D exchange">
+        <div class="stage-head"><span class="stage-title"><i class="view-symbol" aria-hidden="true"></i>Exchange view</span>
+          <div class="view-controls" role="group" aria-label="Camera"><button id="orbit-left" aria-label="Orbit left" title="Orbit left">↶</button><button id="reset-view" aria-label="Reset camera" title="Reset camera">⌖</button><button id="orbit-right" aria-label="Orbit right" title="Orbit right">↷</button></div>
+        </div>
+        <div id="peer-operations" class="peer-operations" role="group" aria-label="Schematic peer operations"></div>
+        <div id="scene" role="group" aria-label="Client (Initiator), Server (Responder), and verifier store"></div>
+        <div class="stage-foot"><span id="scene-caption">Ready for registration</span><div class="playback" role="group" aria-label="Delivery mode"><button type="button" data-mode="auto" aria-pressed="true">Auto</button><button type="button" data-mode="step" aria-pressed="false">Step</button></div></div>
+      </section>
+    </section>
+    <section id="sequence" class="sequence" aria-labelledby="sequence-title">
+      <div class="section-head"><div><h2 id="sequence-title">Message sequence</h2><p>Select a transfer to inspect its field types and what each peer does.</p></div></div>
+      <div id="timeline" class="timeline" role="group" aria-label="Protocol transfers"></div>
+      <section id="inspector" tabindex="-1" aria-label="Message structure"></section>
+    </section>
+    <section id="integration" class="integration" aria-labelledby="integration-title">
+      <header>
+        <h2 id="integration-title">Add authentication to your app</h2>
+        <p>Register an account, verify a sign-in, and start an application session.</p>
+      </header>
+
+      <ol class="integration-steps" role="list">
+        <li class="integration-step">
+          <div class="integration-explanation">
+            <h3>Register</h3>
+            <p>The browser derives the record from the password and sends it over a secure channel. Store the record against the user’s account on your server.</p>
+          </div>
+          <div class="integration-code">
+            <div class="integration-code-header">
+              <span class="integration-code-role">Browser</span>
+              <span>JavaScript</span>
+            </div>
+            <pre><code>await initiator.register({ password });</code></pre>
+          </div>
+        </li>
+        <li class="integration-step">
+          <div class="integration-explanation">
+            <h3>Sign in</h3>
+            <p>The initiator exchanges <code>msg1</code>–<code>msg5</code> through your transport. The call resolves after the responder accepts the final proof.</p>
+          </div>
+          <div class="integration-code">
+            <div class="integration-code-header">
+              <span class="integration-code-role">Browser</span>
+              <span>JavaScript</span>
+            </div>
+            <pre><code>await initiator.auth({ password });</code></pre>
+          </div>
+        </li>
+        <li class="integration-step">
+          <div class="integration-explanation">
+            <h3>Start a session</h3>
+            <p>Verify <code>msg5</code> against the state for this login. After verification succeeds, issue a session for the account bound to the exchange.</p>
+          </div>
+          <div class="integration-code" data-peer="server">
+            <div class="integration-code-header">
+              <span class="integration-code-role">Server · application handler</span>
+              <span>JavaScript</span>
+            </div>
+            <pre><code><span class="integration-proof">const accepted = responder.auth("msg5", packet);</span>
+if (accepted !== true) return denyLogin();
+
+<span class="integration-app">return issueAppSession(account.id);</span></code></pre>
+          </div>
+        </li>
+      </ol>
+
+      <div class="integration-examples">
+        <a href="https://github.com/neudinger/CpaceOQUAKEplus/blob/4ba363112d4a00c2e730fd5a00c62afdfd29bdbd/examples/web/index.html" target="_blank" rel="noopener noreferrer" aria-describedby="integration-example-note">
+          <span><strong>Browser example</strong><small>Both Wasm peers in the browser</small></span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/neudinger/CpaceOQUAKEplus/blob/4ba363112d4a00c2e730fd5a00c62afdfd29bdbd/examples/web/server.mjs" target="_blank" rel="noopener noreferrer" aria-describedby="integration-example-note">
+          <span><strong>HTTP example</strong><small>Browser initiator, Node.js responder</small></span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="integration-example-note" id="integration-example-note">Example source requires access to the GitHub repository.</p>
+    </section>
+  </main>
+  <footer class="shell"><span>CPaceOQUAKE+ <span aria-hidden="true">/</span> Exchange walkthrough</span><span>Browser-local WebAssembly</span></footer>
+</body>
+</html>
