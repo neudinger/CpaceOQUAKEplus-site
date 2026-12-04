@@ -1,8 +1,8 @@
-import { createExchange } from "./exchange.mjs?v=2";
+import { createExchange } from "./exchange.mjs?v=3";
 import { mountMessageStructure } from "./message-structure.mjs?v=2";
 import { steps } from "./messages.mjs";
 import { mountScene } from "./scene.mjs";
-import { mountPeerOperations } from "./peer-operations.mjs";
+import { mountPeerOperations } from "./peer-operations.mjs?v=2";
 
 const byId = id => document.getElementById(id);
 const demo = createExchange();
@@ -10,7 +10,7 @@ const definitions = new Map(steps.map(step => [step.id, step]));
 const registration = steps[0];
 const scene = mountScene(byId("scene"), selectTransfer);
 const sceneCaption = byId("scene-caption");
-const operations = mountPeerOperations(byId("peer-operations"));
+const operations = mountPeerOperations(byId("peer-operations"), byId("peer-explanation"));
 const form = byId("action-form");
 const userId = byId("userId");
 const password = byId("password");
@@ -32,6 +32,7 @@ let busy = null;
 let generation = 0;
 let animationId = 0;
 let frame = 0;
+let autoAdvance;
 let prompt = "";
 let failed = false;
 
@@ -90,13 +91,13 @@ function animateTransfer(step, packet, state, kind, completed) {
   localScene(null, 0, state);
   animateProgress(450, progress => operations.update(step, "send", progress), () => {
     sceneCaption.textContent = prefix + name(step) + " · " + direction(step);
-    operations.update(step, "transfer");
+    operations.update(step, "transfer", 1, packet);
     animateProgress(900, progress => localScene(packet, progress, state), completed);
   });
 }
 
-function animateReceiver(step, outcome, completed) {
-  animateProgress(450, progress => operations.update(step, "receive", progress, outcome), completed);
+function animateReceiver(step, event, completed) {
+  animateProgress(450, progress => operations.update(step, "receive", progress, event), completed);
 }
 
 function eventFor(state, id) {
@@ -113,7 +114,7 @@ function selectTransfer(id) {
 
 function showSelection(step, event, state) {
   localScene(event ? packetFor(step, event) : null, event ? 1 : 0, state);
-  operations.update(step, event ? "complete" : "preview", 1, event?.outcome);
+  operations.update(step, event ? "complete" : "preview", 1, event);
   sceneCaption.textContent = !event ? `Preview · ${name(step)}`
     : event.outcome === "delivered" ? `${name(step)} delivered`
     : outcomeLabel(step, event);
@@ -219,10 +220,15 @@ function finishDelivery(step, event) {
   showSelection(step, event, after);
   render();
   if (failed && event.id === "start") userId.focus();
-  if (after.running && mode === "auto") deliver();
+  if (after.running && mode === "auto") {
+    autoAdvance = setTimeout(() => {
+      if (mode === "auto") deliver();
+    }, 1250);
+  }
 }
 
 function deliver() {
+  clearTimeout(autoAdvance);
   const state = demo.snapshot();
   if (busy || !state.running || !state.next) return;
   const step = definitions.get(state.next.id);
@@ -238,7 +244,7 @@ function deliver() {
         exchangeFailed(stage);
         return;
       }
-      animateReceiver(step, event.outcome, () => finishDelivery(step, event));
+      animateReceiver(step, event, () => finishDelivery(step, event));
     });
   });
   render();
@@ -271,7 +277,7 @@ form.addEventListener("submit", event => {
   prompt = before.registered ? "Preparing the sign-in." : "Preparing the registration record.";
   sceneCaption.textContent = prompt;
   localScene(null, 0, before);
-  operations.update(definitions.get(selected), "preview");
+  operations.update(definitions.get(selected), "preparing");
   render();
   const stage = before.registered ? "Sign-in setup" : "Registration setup";
   const start = before.registered ? demo.startLogin : demo.startRegistration;
@@ -286,7 +292,7 @@ form.addEventListener("submit", event => {
     prompt = queuePrompt(state.next);
     sceneCaption.textContent = name(step) + " prepared";
     localScene(packetFor(step, state.next), 0, state);
-    operations.update(step, "prepared");
+    operations.update(step, "prepared", 1, state.next);
     render();
     if (mode === "auto") deliver();
   });
@@ -312,8 +318,8 @@ for (const step of steps) {
       const packet = packetFor(step, event);
       animateTransfer(step, packet, state, "replay", () => {
         sceneCaption.textContent = "Replay · " + name(step) + " · On receipt";
-        animateReceiver(step, event.outcome, () => {
-          operations.update(step, "complete", 1, event.outcome);
+        animateReceiver(step, event, () => {
+          operations.update(step, "complete", 1, event);
           sceneCaption.textContent = "Replayed " + name(step);
         });
       });
@@ -342,6 +348,7 @@ reveal.addEventListener("click", () => {
 });
 reset.addEventListener("click", () => {
   generation++;
+  clearTimeout(autoAdvance);
   stopMotion();
   demo.reset();
   userId.value = userId.defaultValue;

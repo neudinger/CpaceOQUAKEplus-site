@@ -184,7 +184,7 @@ export function createExchange() {
           throw new Error("Invalid packet delivery result.");
         }
         next = reply.next === null ? null : packetInfo(reply.next);
-        const event = Object.freeze({ id, bytes, outcome });
+        const event = Object.freeze({ id, bytes, outcome, next });
         events.push(event);
         if (outcome === "registered") registered = true;
         if (outcome === "verified") {

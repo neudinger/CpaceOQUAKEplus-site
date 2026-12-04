@@ -8,9 +8,9 @@
   <meta name="description" content="A live browser walkthrough of CPaceOQUAKE+ registration and login using WebAssembly.">
   <title>CPaceOQUAKE+ · Exchange walkthrough</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232445dc'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <link rel="stylesheet" href="./message-structure.css">
-  <script type="module" src="./app.mjs?v=3"></script>
+  <script type="module" src="./app.mjs?v=4"></script>
 </head>
 <body>
   <header class="mast"><div class="shell mast-inner">
@@ -59,8 +59,22 @@
         <div class="stage-head"><span class="stage-title"><i class="view-symbol" aria-hidden="true"></i>Exchange view</span>
           <div class="view-controls" role="group" aria-label="Camera"><button id="orbit-left" aria-label="Orbit left" title="Orbit left">↶</button><button id="reset-view" aria-label="Reset camera" title="Reset camera">⌖</button><button id="orbit-right" aria-label="Orbit right" title="Orbit right">↷</button></div>
         </div>
-        <div id="peer-operations" class="peer-operations" role="group" aria-label="Schematic peer operations"></div>
-        <div id="scene" role="group" aria-label="Client (Initiator), Server (Responder), and verifier store"></div>
+        <div class="stage-body">
+          <aside id="peer-explanation" aria-label="Peer inputs and outputs" aria-live="polite" aria-atomic="true">
+            <p data-explanation="phase" hidden></p>
+            <h3 data-explanation="title">Peer inputs and outputs</h3>
+            <p data-explanation="idle">Register to follow what each peer computes and sends.</p>
+            <dl hidden>
+              <div><dt>Input</dt><dd data-explanation="input"></dd></div>
+              <div><dt>Output</dt><dd data-explanation="output"></dd></div>
+              <div><dt data-explanation="packet-label">Across the channel</dt><dd data-explanation="packet"></dd></div>
+            </dl>
+          </aside>
+          <div class="stage-graphics">
+            <div id="peer-operations" class="peer-operations" role="group" aria-label="Schematic peer operations"></div>
+            <div id="scene" role="group" aria-label="Client (Initiator), Server (Responder), and verifier store"></div>
+          </div>
+        </div>
         <div class="stage-foot"><span id="scene-caption">Ready for registration</span><div class="playback" role="group" aria-label="Delivery mode"><button type="button" data-mode="auto" aria-pressed="true">Auto</button><button type="button" data-mode="step" aria-pressed="false">Step</button></div></div>
       </section>
     </section>
