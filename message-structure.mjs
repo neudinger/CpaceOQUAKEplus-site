@@ -22,7 +22,7 @@ export function mountMessageStructure(host) {
     </dl>
     <p class="ms-storage"><span></span> <code></code></p>
     <table class="ms-table">
-      <caption><span class="ms-caption"></span><small>Draft symbol above · FlatBuffers or library name below</small></caption>
+      <caption><span class="ms-caption">Message fields</span><small>Protocol notation above · Name in the code below</small></caption>
       <thead><tr><th scope="col" class="ms-field">Field</th><th scope="col" class="ms-type">Type</th><th scope="col" class="ms-wire">FlatBuffers location</th><th scope="col">Meaning</th></tr></thead>
       <tbody></tbody>
     </table>
@@ -71,12 +71,9 @@ export function mountMessageStructure(host) {
     find('.ms-wire').hidden = !hasWireFields;
     find('.ms-storage').hidden = !step.stateStorage;
     if (step.stateStorage) {
-      find('.ms-storage span').textContent = registration ? 'Flatzz registration material' : 'Outgoing bytes in the Flatzz state';
+      find('.ms-storage span').textContent = registration ? 'Registration material' : 'Outgoing bytes in the handshake state';
       find('.ms-storage code').textContent = step.stateStorage;
     }
-    find('.ms-caption').textContent = framed ? 'Draft fields inside HandshakeFrame.payload'
-      : loginStart ? 'LoginStart fields and their draft context'
-      : registration ? 'Draft fields in the raw registration record' : 'Raw application lookup using the draft client identifier';
     tableBody.replaceChildren(...step.fields.map(field => {
       const doc = tableBody.ownerDocument;
       const row = doc.createElement('tr');
