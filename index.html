@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0c111b">
   <meta name="description" content="A live browser walkthrough of CPaceOQUAKE+ registration and login using WebAssembly.">
   <title>CPaceOQUAKE+ · Exchange walkthrough</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232445dc'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./style.css?v=18">
   <link rel="stylesheet" href="./message-structure.css?v=3">
   <script type="module" src="./app.mjs?v=7"></script>
 </head>
@@ -20,25 +21,80 @@
     <section class="workbench" id="walkthrough" aria-labelledby="headline">
       <div class="intro">
         <h1 id="headline">Who sees <em>your password?</em></h1>
-        <dl class="peer-roles">
-          <div>
-            <dt>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20l-2-3H4z"/></svg>
-              Your browser
-            </dt>
-            <dd>Uses your password to create the registration record.</dd>
-          </div>
-          <div>
-            <dt>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 6.5h2m-2 11h2"/></svg>
-              The server
-            </dt>
-            <dd>Receives the record. Your password stays in your browser.</dd>
-          </div>
-        </dl>
-        <p class="lead">When you sign in successfully, each side derives the same fresh session key.</p>
+        <p class="lead">Register and sign in with a password that stays on your device.</p>
       </div>
+      <section class="comparison" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Three ways to sign in</h2>
+        <table role="table" aria-labelledby="comparison-title">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Property</th>
+              <th scope="col" role="columnheader">Password hashing<span>Server-side, over HTTPS</span></th>
+              <th scope="col" role="columnheader">OPAQUE<span>RFC 9807 · 3DH</span></th>
+              <th scope="col" role="columnheader">CPace<wbr>OQUAKE+<span>Draft-04</span></th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Server sees password</th>
+              <td role="cell">Yes, after HTTPS decryption</td>
+              <td role="cell">No</td>
+              <td role="cell">No, with client-side registration</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Server stores</th>
+              <td role="cell">Salted password hash</td>
+              <td role="cell">Registration record and server secrets</td>
+              <td role="cell">The account’s sign-up record</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Login derives a shared key</th>
+              <td role="cell">HTTPS establishes its own keys</td>
+              <td role="cell">Yes</td>
+              <td role="cell">Yes</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">What would someone need to steal?<span>To test password guesses without contacting the server</span></th>
+              <td role="cell">The saved password hash and the random value used to make it, in a basic setup.</td>
+              <td role="cell">The saved sign-up record and the server’s secret key for password checks.</td>
+              <td role="cell">The account’s full sign-up record stored by the server.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Protection against quantum attacks</th>
+              <td role="cell">Depends on how HTTPS sets up the connection.</td>
+              <td role="cell">Uses classical cryptography.</td>
+              <td role="cell">Combines classical and post-quantum cryptography. The exchange is designed to stay secure as long as either holds up.</td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="comparison-sources" aria-label="Comparison sources">
+          <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver">NIST password guidance</a>
+          <a href="https://www.rfc-editor.org/rfc/rfc9807.html">RFC 9807</a>
+          <a href="https://datatracker.ietf.org/doc/html/draft-vos-cfrg-pqpake-04#section-11">Draft-04 security considerations</a>
+        </nav>
+      </section>
+      <ul class="benefits" role="list" aria-label="CPaceOQUAKE+ benefits">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20l-2-3H4z"/></svg>
+          <div><strong>Password stays on your device</strong><p>During registration and sign-in.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7.5" cy="8" r="4.5"/><path d="m11 11 8.5 8.5M17 17l3-3m-5.5.5 2-2"/></svg>
+          <div><strong>A fresh shared key</strong><p>Both sides derive it at each successful login.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg>
+          <div><strong>Hybrid by design</strong><p>Combines classical and post-quantum cryptography.</p></div>
+        </li>
+      </ul>
       <section class="stage" aria-label="Exchange demo">
+        <div class="demo-local">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20l-2-3H4z"/></svg>
+          <div>
+            <strong>This demo runs in your browser</strong>
+            <p>The client and server both run in WebAssembly in this tab. <b>No demo data leaves your browser.</b></p>
+          </div>
+        </div>
         <div class="demo-controls">
           <form id="action-form" autocomplete="off">
             <div id="credentials">
