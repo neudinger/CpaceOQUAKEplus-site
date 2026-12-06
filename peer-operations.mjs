@@ -1,4 +1,4 @@
-import { diagramHeight, diagramWidth, drawOperation } from "./operation-diagrams.mjs";
+import { diagramHeight, diagramWidth, drawOperation } from "./operation-diagrams.mjs?v=2";
 
 const operations = {
   registration: {
@@ -227,9 +227,10 @@ function mountExplanation(host) {
 
 export function mountPeerOperations(host, explanation) {
   const document = host.ownerDocument;
+  const style = getComputedStyle(host);
   const peers = [
-    makePeer(document, "client", "Client", "#a7e8da"),
-    makePeer(document, "server", "Server", "#d3c4ff"),
+    makePeer(document, "client", "Client", style.getPropertyValue("--client").trim()),
+    makePeer(document, "server", "Server", style.getPropertyValue("--server").trim()),
   ];
   host.replaceChildren(...peers.map(peer => peer.panel));
   const explain = mountExplanation(explanation);

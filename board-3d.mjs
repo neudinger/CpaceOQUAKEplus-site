@@ -2,10 +2,9 @@ import * as THREE from "./vendor/three.module.min.js";
 import { createSoftwareRenderer } from "./board-software.mjs";
 
 const colors = {
-  floor: 0x101722,
-  deck: 0x232b32,
-  deckEdge: 0x35404a,
-  grid: 0x647783,
+  deck: 0x383531,
+  deckEdge: 0x4c4945,
+  grid: 0x77726a,
   enamel: 0x38414b,
   graphite: 0x192329,
   metal: 0x53626b,
@@ -299,7 +298,7 @@ export function mountBoard(board) {
   const serverLabel = board.querySelector(".scene-server");
   const storeLabel = board.querySelector(".scene-store");
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(colors.floor);
+  scene.background = new THREE.Color(getComputedStyle(board).backgroundColor);
   if (renderer) lightScene(scene);
   const left = point(-2.29, 0.38, 1.16);
   const right = point(2.49, 0.46, -0.7);

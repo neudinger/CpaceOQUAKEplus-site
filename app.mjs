@@ -1,8 +1,8 @@
 import { createExchange } from "./exchange.mjs?v=3";
 import { mountMessageStructure } from "./message-structure.mjs?v=5";
 import { steps } from "./messages.mjs?v=3";
-import { mountScene } from "./scene.mjs";
-import { mountPeerOperations } from "./peer-operations.mjs?v=2";
+import { mountScene } from "./scene.mjs?v=2";
+import { mountPeerOperations } from "./peer-operations.mjs?v=3";
 
 const byId = id => document.getElementById(id);
 const demo = createExchange();

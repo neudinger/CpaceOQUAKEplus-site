@@ -1,46 +1,46 @@
-.message-structure { --ms-line:#364450; --ms-dim:#afbfcb; --ms-ink:#e7edf5; --ms-client:#a4e7d2; --ms-server:#d4beff; min-width:0; color:var(--ms-ink); background:#121b24; border:1px solid var(--ms-line); border-radius:12px; padding:clamp(12px,2vw,22px); scroll-margin-top:12px; }
+.message-structure { min-width:0; color:var(--ink); background:var(--stage); border:1px solid var(--line); border-radius:12px; padding:clamp(12px,2vw,22px); scroll-margin-top:12px; }
 .message-structure [hidden] {display:none!important}
 .message-structure .ms-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.message-structure .ms-stage {margin:0;color:var(--ms-dim);font:500 12px/1.5 var(--mono,monospace)}
-.message-structure .ms-title {margin:3px 0 0;color:var(--ms-ink);font:650 clamp(20px,2.4vw,32px)/1.15 var(--sans,system-ui);letter-spacing:-.03em}
-.message-structure .ms-status {padding:3px 8px;border:1px solid #506172;border-radius:4px;color:#c3cfda;font:500 12px/1.4 var(--mono,monospace)}
-.message-structure .ms-status[data-outcome=verified] {color:#aceecb;border-color:#487e65;background:#1a3027}
-.message-structure .ms-status[data-outcome=rejected] {color:#ffb4a9;border-color:#a26660;background:#362323}
-.message-structure .ms-route {margin:6px 0 12px;font:550 13px/1.5 var(--mono,monospace);color:var(--ms-client)}
-.message-structure[data-sender=server] .ms-route {color:var(--ms-server)}
-.message-structure .ms-peers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px 0 12px;border-block:1px solid var(--ms-line)}
-.message-structure .ms-peers h4 {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0;color:var(--ms-client);font:600 15px/1.3 var(--sans,system-ui)}
-.message-structure .ms-peers>div:nth-child(2) h4 {color:var(--ms-server)}
-.message-structure .ms-peers h4 span {font:12px/1.4 var(--mono,monospace);color:var(--ms-dim)}
-.message-structure .ms-peers p {margin:4px 0 0;color:#d4dde5;font:14px/1.45 var(--sans,system-ui)}
-.message-structure .ms-format {margin:12px 0 6px;font:550 13px/1.4 var(--sans,system-ui);color:#c3d2db}
+.message-structure .ms-stage {margin:0;color:var(--sub);font:500 12px/1.5 var(--mono,monospace)}
+.message-structure .ms-title {margin:3px 0 0;color:var(--ink);font:650 clamp(20px,2.4vw,32px)/1.15 var(--sans,system-ui);letter-spacing:-.03em}
+.message-structure .ms-status {padding:3px 8px;border:1px solid var(--edge);border-radius:4px;color:var(--sub);font:500 12px/1.4 var(--mono,monospace)}
+.message-structure .ms-status[data-outcome=verified] {color:var(--green);border-color:var(--green-line);background:var(--green-soft)}
+.message-structure .ms-status[data-outcome=rejected] {color:var(--red);border-color:#a26660;background:#362323}
+.message-structure .ms-route {margin:6px 0 12px;font:550 13px/1.5 var(--mono,monospace);color:var(--client)}
+.message-structure[data-sender=server] .ms-route {color:var(--server)}
+.message-structure .ms-peers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px 0 12px;border-block:1px solid var(--line)}
+.message-structure .ms-peers h4 {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:0;color:var(--client);font:600 15px/1.3 var(--sans,system-ui)}
+.message-structure .ms-peers>div:nth-child(2) h4 {color:var(--server)}
+.message-structure .ms-peers h4 span {font:12px/1.4 var(--mono,monospace);color:var(--sub)}
+.message-structure .ms-peers p {margin:4px 0 0;color:var(--ink);font:14px/1.45 var(--sans,system-ui)}
+.message-structure .ms-format {margin:12px 0 6px;font:550 13px/1.4 var(--sans,system-ui);color:var(--sub)}
 .message-structure .ms-envelope {margin:0 0 10px;display:flex;gap:5px 16px;flex-wrap:wrap}
 .message-structure .ms-envelope>div {display:flex;align-items:baseline;gap:4px}
-.message-structure .ms-envelope dt,.message-structure .ms-envelope dd {margin:0;font:12px/1.55 var(--mono,monospace);color:var(--ms-dim)}
+.message-structure .ms-envelope dt,.message-structure .ms-envelope dd {margin:0;font:12px/1.55 var(--mono,monospace);color:var(--sub)}
 .message-structure .ms-envelope dt::after {content: ':'}
-.message-structure .ms-envelope code,.message-structure .ms-envelope strong {color:#d8d1f6;font:inherit}
+.message-structure .ms-envelope code,.message-structure .ms-envelope strong {color:var(--sub);font:inherit}
 .message-structure .ms-envelope dd span {font:12px var(--sans,system-ui)}
-.message-structure .ms-storage {margin:4px 0 12px;color:var(--ms-dim);font:13px/1.5 var(--sans,system-ui)}
-.message-structure .ms-storage code {color:#b4dcef;font:13px/1.5 var(--mono,monospace);overflow-wrap:anywhere}
+.message-structure .ms-storage {margin:4px 0 12px;color:var(--sub);font:13px/1.5 var(--sans,system-ui)}
+.message-structure .ms-storage code {color:var(--accent);font:13px/1.5 var(--mono,monospace);overflow-wrap:anywhere}
 .message-structure .ms-table {width:100%;margin:0;border-collapse:collapse;table-layout:fixed;text-align:left}
-.message-structure .ms-table caption {caption-side:top;text-align:left;padding:4px 0 7px;font:600 14px/1.4 var(--sans,system-ui);color:var(--ms-ink)}
-.message-structure .ms-table thead th {font:500 12px/1.4 var(--sans,system-ui);color:var(--ms-dim);padding:4px 8px}
+.message-structure .ms-table caption {caption-side:top;text-align:left;padding:4px 0 7px;font:600 14px/1.4 var(--sans,system-ui);color:var(--ink)}
+.message-structure .ms-table thead th {font:500 12px/1.4 var(--sans,system-ui);color:var(--sub);padding:4px 8px}
 .message-structure .ms-table .ms-field {width:24%}
 .message-structure .ms-table .ms-wire {width:22%}
 .message-structure .ms-table .ms-type {width:14%}
-.message-structure .ms-table tbody th,.message-structure .ms-table td {overflow-wrap:anywhere;vertical-align:top;background:#18232c;border-top:1px solid var(--ms-line);padding:7px 8px;font:14px/1.4 var(--sans,system-ui);color:#d4dde5}
-.message-structure .ms-table code {font:550 13px/1.4 var(--mono,monospace);color:var(--ms-ink)}
-.message-structure .ms-table td code {color:#b4dcef}
-.message-structure .ms-table th small {display:block;margin-top:3px;color:#d8d1f6;font:13px/1.4 var(--mono,monospace)}
-.message-structure .ms-table caption small {display:block;margin-top:2px;color:var(--ms-dim);font:12px/1.4 var(--sans,system-ui)}
-.message-structure .ms-foot {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:8px 0 0;margin:0;border:0;color:var(--ms-dim);font:12px/1.5 var(--sans,system-ui)}
-.message-structure .ms-foot a {color:#b4ceff;font:inherit;text-decoration:underline;text-underline-offset:2px}
+.message-structure .ms-table tbody th,.message-structure .ms-table td {overflow-wrap:anywhere;vertical-align:top;background:var(--paper);border-top:1px solid var(--line);padding:7px 8px;font:14px/1.4 var(--sans,system-ui);color:var(--ink)}
+.message-structure .ms-table code {font:550 13px/1.4 var(--mono,monospace);color:var(--ink)}
+.message-structure .ms-table td code {color:var(--accent)}
+.message-structure .ms-table th small {display:block;margin-top:3px;color:var(--sub);font:13px/1.4 var(--mono,monospace)}
+.message-structure .ms-table caption small {display:block;margin-top:2px;color:var(--sub);font:12px/1.4 var(--sans,system-ui)}
+.message-structure .ms-foot {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:8px 0 0;margin:0;border:0;color:var(--sub);font:12px/1.5 var(--sans,system-ui)}
+.message-structure .ms-foot a {color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:2px}
 @media (max-width:620px) {
   .message-structure .ms-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .message-structure .ms-table tbody {display:block}
-  .message-structure .ms-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;background:#18232c;border-top:1px solid var(--ms-line)}
+  .message-structure .ms-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;background:var(--paper);border-top:1px solid var(--line)}
   .message-structure .ms-table tbody th,.message-structure .ms-table td {padding:0;border:0}
   .message-structure .ms-table td:last-child {grid-row:2}
-  .message-structure .ms-table td[data-label]::before {content:attr(data-label);margin-right:.6em;color:var(--ms-dim);font:12px/1.4 var(--sans,system-ui)}
+  .message-structure .ms-table td[data-label]::before {content:attr(data-label);margin-right:.6em;color:var(--sub);font:12px/1.4 var(--sans,system-ui)}
   .message-structure .ms-peers {gap:10px}
 }

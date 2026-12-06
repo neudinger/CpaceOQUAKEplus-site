@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0c111b">
+  <meta name="theme-color" content="#211f1c">
   <meta name="description" content="A live browser walkthrough of CPaceOQUAKE+ registration and login using WebAssembly.">
   <title>CPaceOQUAKE+ · Exchange walkthrough</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232445dc'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=18">
-  <link rel="stylesheet" href="./message-structure.css?v=3">
-  <script type="module" src="./app.mjs?v=7"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23292521'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='%23e0c29c' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=19">
+  <link rel="stylesheet" href="./message-structure.css?v=4">
+  <script type="module" src="./app.mjs?v=8"></script>
 </head>
 <body>
   <header class="mast"><div class="shell mast-inner">
-    <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span>CPaceOQUAKE<span class="brand-plus">+</span></span>
+    <span class="brand">CPaceOQUAKE+</span>
   </div></header>
   <main class="shell">
     <section class="workbench" id="walkthrough" aria-labelledby="headline">
@@ -75,21 +75,17 @@
       </section>
       <ul class="benefits" role="list" aria-label="CPaceOQUAKE+ benefits">
         <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20l-2-3H4z"/></svg>
           <div><strong>Password stays on your device</strong><p>During registration and sign-in.</p></div>
         </li>
         <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="7.5" cy="8" r="4.5"/><path d="m11 11 8.5 8.5M17 17l3-3m-5.5.5 2-2"/></svg>
           <div><strong>A fresh shared key</strong><p>Both sides derive it at each successful login.</p></div>
         </li>
         <li>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg>
           <div><strong>Hybrid by design</strong><p>Combines classical and post-quantum cryptography.</p></div>
         </li>
       </ul>
       <section class="stage" aria-label="Exchange demo">
         <div class="demo-local">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20l-2-3H4z"/></svg>
           <div>
             <strong>This demo runs in your browser</strong>
             <p>The client and server both run in WebAssembly in this tab. <b>No demo data leaves your browser.</b></p>

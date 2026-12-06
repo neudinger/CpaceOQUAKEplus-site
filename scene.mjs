@@ -1,4 +1,4 @@
-import { mountBoard } from "./board-3d.mjs";
+import { mountBoard } from "./board-3d.mjs?v=2";
 
 const bytes = new Intl.NumberFormat("en-US");
 const description = "Client (Initiator), Server (Responder), and verifier store connected by a path showing protocol transfers.";
