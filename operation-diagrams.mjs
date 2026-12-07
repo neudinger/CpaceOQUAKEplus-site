@@ -2,8 +2,8 @@ export const diagramWidth = 180;
 export const diagramHeight = 74;
 
 export function drawOperation(ctx, kind, progress, accent, result) {
-  const muted = '#87796a';
-  const guide = '#64584c';
+  const muted = '#8c8c8c';
+  const guide = '#5f5f5f';
   const p = Math.max(0, Math.min(1, progress));
   const mix = (start, end) => start + (end - start) * p;
 

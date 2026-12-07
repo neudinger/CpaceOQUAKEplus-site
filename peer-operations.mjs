@@ -1,4 +1,4 @@
-import { diagramHeight, diagramWidth, drawOperation } from "./operation-diagrams.mjs?v=2";
+import { diagramHeight, diagramWidth, drawOperation } from "./operation-diagrams.mjs?v=3";
 
 const operations = {
   registration: {

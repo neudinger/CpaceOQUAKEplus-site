@@ -2,9 +2,9 @@ import * as THREE from "./vendor/three.module.min.js";
 import { createSoftwareRenderer } from "./board-software.mjs";
 
 const colors = {
-  deck: 0x383531,
-  deckEdge: 0x4c4945,
-  grid: 0x77726a,
+  deck: 0x333638,
+  deckEdge: 0x4a4e52,
+  grid: 0x7d858a,
   enamel: 0x38414b,
   graphite: 0x192329,
   metal: 0x53626b,
