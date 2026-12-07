@@ -1,0 +1,64 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install Zig 0.17.0
+        run: |
+          zig_dist=zig-x86_64-linux-0.17.0
+          zig_archive="$RUNNER_TEMP/$zig_dist.tar.xz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://ziglang.org/download/0.17.0/$zig_dist.tar.xz" -o "$zig_archive"
+          printf '%s  %s\n' 1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026 "$zig_archive" | sha256sum --check
+          tar -xJf "$zig_archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/$zig_dist" >> "$GITHUB_PATH"
+
+      - name: Build site and WebAssembly
+        run: |
+          pages_dir="$RUNNER_TEMP/cpace-pages"
+          mkdir -p "$pages_dir"
+          cp index.html ./*.css ./*.mjs "$pages_dir/"
+          cp -R vendor "$pages_dir/"
+          ./build.sh "$pages_dir"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/cpace-pages
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
