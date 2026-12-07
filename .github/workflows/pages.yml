@@ -37,8 +37,8 @@ jobs:
         run: |
           pages_dir="$RUNNER_TEMP/cpace-pages"
           mkdir -p "$pages_dir"
-          cp index.html ./*.css ./*.mjs "$pages_dir/"
-          cp -R vendor "$pages_dir/"
+          cp LICENSE index.html ./*.css ./*.mjs "$pages_dir/"
+          cp -R vendor assets "$pages_dir/"
           ./build.sh "$pages_dir"
 
       - name: Upload Pages artifact

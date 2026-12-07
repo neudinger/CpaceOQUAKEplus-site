@@ -3,7 +3,7 @@ set -eu
 
 site=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 source_repository=https://github.com/neudinger/CpaceOQUAKEplus.git
-source_revision=5eaa7cee56a01cbd9745ca3813203d7b096ad38f
+source_revision=4e59b15257dea193cda312a54ee2bacd4d50985f
 zig_version=0.17.0
 prefix=${1:-$site}
 

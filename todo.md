@@ -1,9 +1,0 @@
-The strongest feature of **opaque-auth.com** is what surrounds the demo. Before registration, it explains why someone would use the protocol. After login, it shows what someone can build with it. Your site already explains the exchange itself through real Wasm execution, five inspectable messages, and server verification at `msg5`. [OPAQUE homepage](https://opaque-auth.com/) · [Your walkthrough](http://127.0.0.1:8786/#walkthrough)
-
-| Priority | What OPAQUE offers | What I would add to CPaceOQUAKE+ |status|
-|---|---|---|---|
-| 1 | A plain-language benefit before the form | Under **From password to shared key**, add **“Sign in without sending your password to the server. Your browser and the server derive a fresh shared key.”** | [x] |
-| 2 | A guide for adding authentication to an existing app | Add **View code for this step** to the message inspector. At `msg5`, show the responder call that accepts the login. Link to your working [browser and HTTP examples](/Users/kevin/zig-project/CpaceOQUAKEplus/examples/web/README.md). [OPAQUE integration guide](https://opaque-auth.com/docs/get-started/add-to-existing-project) | [x] |
-| 3 | Comparisons with password hashing and passkeys | Add a compact table answering four questions: What does the user remember? What reaches the server? What does it store? What changes if that record is stolen? | [ ] |
-| 4 | Visible security evidence and limitations | Surface your [conformance report](/Users/kevin/zig-project/CpaceOQUAKEplus/draft-conformance.md): published vectors match; independent draft-04 interoperability and full-exchange timing remain unverified. | [ ] |
-| 5 | An encrypted-locker example | After `msg5`, let the visitor send one authenticated **“hello”** between workers. This gives the shared key a visible purpose without displaying it. [OPAQUE examples](https://opaque-auth.com/docs/get-started/quickstart) | [ ] |

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#202020">
+  <meta name="theme-color" content="#181b20">
   <meta name="description" content="A live browser walkthrough of CPaceOQUAKE+ registration and login using WebAssembly.">
   <title>CPaceOQUAKE+ · Exchange walkthrough</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232323'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='%23b7c8e8' stroke-width='2.5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=20">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23202429'/%3E%3Cpath d='M9 17l11-6 11 6-11 6zM9 22l11 6 11-6' fill='none' stroke='%23e1ae90' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=22">
   <link rel="stylesheet" href="./message-structure.css?v=4">
   <script type="module" src="./app.mjs?v=9"></script>
 </head>
@@ -25,48 +25,58 @@
       </div>
       <section class="comparison" aria-labelledby="comparison-title">
         <h2 id="comparison-title">Three ways to sign in</h2>
-        <table role="table" aria-labelledby="comparison-title">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">Property</th>
-              <th scope="col" role="columnheader">Password hashing<span>Server-side, over HTTPS</span></th>
-              <th scope="col" role="columnheader">OPAQUE<span>RFC 9807 · 3DH</span></th>
-              <th scope="col" role="columnheader">CPace<wbr>OQUAKE+<span>Draft-04</span></th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row">
-              <th scope="row" role="rowheader">Server sees password</th>
-              <td role="cell">Yes, after HTTPS decryption</td>
-              <td role="cell">No</td>
-              <td role="cell">No, with client-side registration</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Server stores</th>
-              <td role="cell">Salted password hash</td>
-              <td role="cell">Registration record and server secrets</td>
-              <td role="cell">The account’s sign-up record</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Login derives a shared key</th>
-              <td role="cell">HTTPS establishes its own keys</td>
-              <td role="cell">Yes</td>
-              <td role="cell">Yes</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">What would someone need to steal?<span>To test password guesses without contacting the server</span></th>
-              <td role="cell">The saved password hash and the random value used to make it, in a basic setup.</td>
-              <td role="cell">The saved sign-up record and the server’s secret key for password checks.</td>
-              <td role="cell">The account’s full sign-up record stored by the server.</td>
-            </tr>
-            <tr role="row">
-              <th scope="row" role="rowheader">Protection against quantum attacks</th>
-              <td role="cell">Depends on how HTTPS sets up the connection.</td>
-              <td role="cell">Uses classical cryptography.</td>
-              <td role="cell">Combines classical and post-quantum cryptography. The exchange is designed to stay secure as long as either holds up.</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="comparison-frame">
+          <table role="table" aria-labelledby="comparison-title">
+            <colgroup><col class="comparison-property"></colgroup>
+            <colgroup span="1"></colgroup>
+            <colgroup span="2"></colgroup>
+            <thead role="rowgroup">
+              <tr class="comparison-categories" role="row">
+                <td aria-hidden="true"></td>
+                <th scope="col" role="columnheader">HTTPS sign-in</th>
+                <th scope="colgroup" colspan="2" role="columnheader">Password-authenticated exchange</th>
+              </tr>
+              <tr role="row">
+                <th scope="col" role="columnheader">Property</th>
+                <th scope="col" role="columnheader">Password hashing</th>
+                <th scope="col" role="columnheader">OPAQUE<span>RFC 9807 · 3DH</span></th>
+                <th scope="col" role="columnheader">CPace<wbr>OQUAKE+<span>Draft-04</span></th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">Password reaches server</th>
+                <td role="cell" data-method="Password hashing"><strong>Yes</strong><small>After HTTPS decryption.</small></td>
+                <td role="cell" data-method="OPAQUE"><strong>No</strong></td>
+                <td role="cell" data-method="CPaceOQUAKE+"><strong>No</strong><small>With client-side registration.</small></td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Key from the login</th>
+                <td role="cell" data-method="Password hashing"><span>HTTPS transport keys</span></td>
+                <td role="cell" data-method="OPAQUE"><strong>Fresh shared key</strong></td>
+                <td role="cell" data-method="CPaceOQUAKE+"><strong>Fresh shared key</strong></td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">What the server stores</th>
+                <td role="cell" data-method="Password hashing"><span>Salted password hash</span></td>
+                <td role="cell" data-method="OPAQUE"><span>Sign-up record and server secrets</span></td>
+                <td role="cell" data-method="CPaceOQUAKE+"><span>Sign-up record</span></td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">Needed for offline guessing<span>What someone would need to steal</span></th>
+                <td role="cell" data-method="Password hashing"><span>Saved hash and random value</span><small>In a basic setup.</small></td>
+                <td role="cell" data-method="OPAQUE"><span>Sign-up record and server key</span><small>The key used for password checks.</small></td>
+                <td role="cell" data-method="CPaceOQUAKE+"><span>The account’s full sign-up record</span></td>
+              </tr>
+              <tr class="comparison-key" role="row">
+                <th scope="row" role="rowheader">Key exchange</th>
+                <td role="cell" data-method="Password hashing"><span>Depends on HTTPS</span></td>
+                <td role="cell" data-method="OPAQUE"><span>Classical 3DH</span></td>
+                <td role="cell" data-method="CPaceOQUAKE+"><mark class="comparison-hybrid">Classical + post-quantum</mark><small>Designed to stay secure as long as either holds up.</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <nav class="comparison-sources" aria-label="Comparison sources">
           <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#passwordver">NIST password guidance</a>
           <a href="https://www.rfc-editor.org/rfc/rfc9807.html">RFC 9807</a>
